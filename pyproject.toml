@@ -35,7 +35,7 @@ dependencies = [
     "numpy>=1.24",
     "meddeid-core>=0.2.4,<0.3",
     "meddeid-language-en>=0.2.4,<0.3",
-    "meddeid-language-nl>=0.2.5,<0.3",
+    "meddeid-language-nl>=0.2.6,<0.3",
     "torch>=2.2",
     "transformers>=5.5,<6",
     "huggingface-hub>=0.25",
@@ -88,5 +88,5 @@ testpaths = ["tests"]
 # Release candidates use the exact source revisions from the image build.
 [tool.uv.sources]
 meddeid-core = { git = "https://github.com/stighellemans/meddeid-core.git", rev = "1f69717b3a83d1afdfb5426ba7a20094d39d741d" }
-meddeid-language-nl = { git = "https://github.com/stighellemans/meddeid-language-nl.git", rev = "6357464893fc80786882df9c5c37dac36a73c4ff" }
+meddeid-language-nl = { git = "https://github.com/stighellemans/meddeid-language-nl.git", rev = "626c26900d658f21cfddf7e3abf089b96d5d85e6" }
 meddeid-language-en = { git = "https://github.com/stighellemans/meddeid-language-en.git", rev = "720ebe0ca550179817e16d4b64072574f05918a8" }

@@ -20,7 +20,7 @@ normally selects the compatible supporting packages for you.
 ## MedDeID 0.4.4
 
 For Dutch notes, upgrade the service that runs detection. MedDeID 0.4.4
-requires Dutch profile 0.2.5 or later in the 0.2 series. If an older
+requires Dutch profile 0.2.6 or later in the 0.2 series. If an older
 response contains overlapping detections, process the original note again.
 Updating a client cannot repair stored offsets.
 
@@ -29,7 +29,7 @@ stored detections and render views on CPU with core and the language package
 for its notes. For Dutch, run
 
 ```bash
-python -m pip install 'meddeid-core==0.2.4' 'meddeid-language-nl==0.2.5'
+python -m pip install 'meddeid-core==0.2.4' 'meddeid-language-nl==0.2.6'
 ```
 
 On a machine that runs the model and serves HTTP, install the inference
@@ -38,7 +38,7 @@ profiles and core.
 
 ```bash
 python -m pip install 'meddeid[server]==0.4.4' 'meddeid-core==0.2.4' \
-  'meddeid-language-en==0.2.4' 'meddeid-language-nl==0.2.5'
+  'meddeid-language-en==0.2.4' 'meddeid-language-nl==0.2.6'
 ```
 
 Both HTTP endpoints reject `metadata.date_shift_days` with status 422 whenever

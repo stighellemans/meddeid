@@ -2,7 +2,7 @@
 
 ## MedDeID 0.4.4
 
-1. Publish the Python package `meddeid-language-nl` 0.2.5 first. Check that
+1. Publish the Python package `meddeid-language-nl` 0.2.6 first. Check that
    the tagged commit matches the Dutch revision in `pyproject.toml`, CI and
    the image builds. Core and English stay at 0.2.4.
 2. Build the runtime wheel and source distribution and run `twine check`.
