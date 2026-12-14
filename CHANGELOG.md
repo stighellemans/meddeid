@@ -3,6 +3,10 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
+## [0.4.5] - 2026-12-14
+
+- Require Dutch profile 0.2.7 or later in the 0.2 series. This covers digit-led identifiers immediately after a numeric date when only the suffix was detected. Reprocess the original documents to update existing detections and output.
+
 ## [0.4.4] - 2026-12-14
 
 - Require `meddeid-language-nl>=0.2.6,<0.3` so Dutch detections are disjoint before rendering. This fixes broken labels in default output and HTTP 422 errors with custom rendering. Reprocess affected documents from their source text to regenerate the detections.

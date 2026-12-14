@@ -1707,7 +1707,7 @@ wheels = [
 
 [[package]]
 name = "meddeid"
-version = "0.4.4"
+version = "0.4.5"
 source = { editable = "." }
 dependencies = [
     { name = "huggingface-hub" },
@@ -1774,7 +1774,7 @@ requires-dist = [
     { name = "meddeid-eval", extras = ["plots"], marker = "extra == 'contributor'", specifier = ">=0.5,<0.6" },
     { name = "meddeid-eval", extras = ["plots"], marker = "extra == 'research'", specifier = ">=0.5,<0.6" },
     { name = "meddeid-language-en", git = "https://github.com/stighellemans/meddeid-language-en.git?rev=720ebe0ca550179817e16d4b64072574f05918a8" },
-    { name = "meddeid-language-nl", git = "https://github.com/stighellemans/meddeid-language-nl.git?rev=626c26900d658f21cfddf7e3abf089b96d5d85e6" },
+    { name = "meddeid-language-nl", git = "https://github.com/stighellemans/meddeid-language-nl.git?rev=733478b86b1f59db0d9a83a1b4fc2bf7080a4206" },
     { name = "meddeid-training", extras = ["plots"], marker = "extra == 'contributor'", specifier = ">=0.3,<0.4" },
     { name = "meddeid-training", extras = ["plots"], marker = "extra == 'research'", specifier = ">=0.3,<0.4" },
     { name = "numpy", specifier = ">=1.24" },
@@ -1858,8 +1858,8 @@ dependencies = [
 
 [[package]]
 name = "meddeid-language-nl"
-version = "0.2.6"
-source = { git = "https://github.com/stighellemans/meddeid-language-nl.git?rev=626c26900d658f21cfddf7e3abf089b96d5d85e6#626c26900d658f21cfddf7e3abf089b96d5d85e6" }
+version = "0.2.7"
+source = { git = "https://github.com/stighellemans/meddeid-language-nl.git?rev=733478b86b1f59db0d9a83a1b4fc2bf7080a4206#733478b86b1f59db0d9a83a1b4fc2bf7080a4206" }
 dependencies = [
     { name = "meddeid-core" },
 ]

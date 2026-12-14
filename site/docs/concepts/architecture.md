@@ -60,7 +60,7 @@ your task without installing or operating the entire suite.
 For ordinary de-identification, install `meddeid`. Dataset preparation,
 annotation, evaluation, and training are separate tools and are needed only for
 those workflows. Add the optional server dependencies on the host that serves
-the model. A Python job calling the 0.4.4 gateway needs only the core client.
+the model. A Python job calling the 0.4.5 gateway needs only the core client.
 Add the matching language package for locale-specific rendering on the job.
 [Release package versions](../reference/compatibility.md#meddeid-044)
 

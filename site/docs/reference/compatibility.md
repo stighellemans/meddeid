@@ -17,10 +17,10 @@ normally selects the compatible supporting packages for you.
 
 <span id="meddeid-043"></span>
 
-## MedDeID 0.4.4
+## MedDeID 0.4.5
 
-For Dutch notes, upgrade the service that runs detection. MedDeID 0.4.4
-requires Dutch profile 0.2.6 or later in the 0.2 series. If an older
+For Dutch notes, upgrade the service that runs detection. MedDeID 0.4.5
+requires Dutch profile 0.2.7 or later in the 0.2 series. If an older
 response contains overlapping detections, process the original note again.
 Updating a client cannot repair stored offsets.
 
@@ -29,7 +29,7 @@ stored detections and render views on CPU with core and the language package
 for its notes. For Dutch, run
 
 ```bash
-python -m pip install 'meddeid-core==0.2.4' 'meddeid-language-nl==0.2.6'
+python -m pip install 'meddeid-core==0.2.4' 'meddeid-language-nl==0.2.7'
 ```
 
 On a machine that runs the model and serves HTTP, install the inference
@@ -37,8 +37,8 @@ package with its server extra. To reproduce this release exactly, pin both
 profiles and core.
 
 ```bash
-python -m pip install 'meddeid[server]==0.4.4' 'meddeid-core==0.2.4' \
-  'meddeid-language-en==0.2.4' 'meddeid-language-nl==0.2.6'
+python -m pip install 'meddeid[server]==0.4.5' 'meddeid-core==0.2.4' \
+  'meddeid-language-en==0.2.4' 'meddeid-language-nl==0.2.7'
 ```
 
 Both HTTP endpoints reject `metadata.date_shift_days` with status 422 whenever
@@ -87,9 +87,9 @@ If you are choosing a runtime rather than looking up a version, start with the
 
 | Image | Version tag | Pinning |
 |---|---|---|
-| `ghcr.io/stighellemans/meddeid-api` | `0.4.4` | Resolve and pin with `docker buildx imagetools inspect` |
-| `ghcr.io/stighellemans/meddeid-api` (PyTorch CUDA) | `0.4.4-cuda12.9` | Resolve and pin the GPU tag independently from the CPU image |
-| `ghcr.io/stighellemans/meddeid-triton-gateway` | `0.4.4` | Weight-free API gateway; Compose connects it to Triton |
+| `ghcr.io/stighellemans/meddeid-api` | `0.4.5` | Resolve and pin with `docker buildx imagetools inspect` |
+| `ghcr.io/stighellemans/meddeid-api` (PyTorch CUDA) | `0.4.5-cuda12.9` | Resolve and pin the GPU tag independently from the CPU image |
+| `ghcr.io/stighellemans/meddeid-triton-gateway` | `0.4.5` | Weight-free API gateway; Compose connects it to Triton |
 | `ghcr.io/stighellemans/meddeid-triton-runtime` | `0.4.0-trt26.07` | Weight-free Triton runtime for the matching release stack |
 | `ghcr.io/stighellemans/meddeid-triton-plan-t4-sm75` | release-, model-, and stack-specific | Compiled model plan; Compose selects and verifies the matching Dutch or English artifact |
 | `ghcr.io/stighellemans/meddeid-triton-plan-ampere-plus` | release-, model-, and stack-specific | Hardware-compatible plan for Ampere and newer GPUs, available for both public models |
@@ -102,7 +102,7 @@ The published catalog contains exact T4 plans and hardware-compatible
 Ampere+ plans. The published performance measurements are from a T4.
 [Choose or build a TensorRT plan](../workflows/production-deployment.md#deploy-the-optimized-nvidia-service)
 
-Record the image and plan digests you tested. The 0.4.4 gateway uses the
+Record the image and plan digests you tested. The 0.4.5 gateway uses the
 0.4.0 runtime and four compiled plans. The plans retain their original tags
 and manifest versions so Compose can verify their model and runtime identity.
 

@@ -2,13 +2,13 @@ name: meddeid
 
 services:
   meddeid:
-    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-api:0.4.4}
+    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-api:0.4.5}
     build:
       context: .
       args:
         MEDDEID_CORE_COMMIT: ${MEDDEID_CORE_COMMIT:-1f69717b3a83d1afdfb5426ba7a20094d39d741d}
         MEDDEID_LANGUAGE_EN_COMMIT: ${MEDDEID_LANGUAGE_EN_COMMIT:-720ebe0ca550179817e16d4b64072574f05918a8}
-        MEDDEID_LANGUAGE_NL_COMMIT: ${MEDDEID_LANGUAGE_NL_COMMIT:-626c26900d658f21cfddf7e3abf089b96d5d85e6}
+        MEDDEID_LANGUAGE_NL_COMMIT: ${MEDDEID_LANGUAGE_NL_COMMIT:-733478b86b1f59db0d9a83a1b4fc2bf7080a4206}
     pull_policy: missing
     ports:
       - "${MEDDEID_BIND_ADDRESS:-127.0.0.1}:${MEDDEID_PORT:-8000}:8000"
