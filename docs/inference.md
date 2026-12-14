@@ -19,7 +19,7 @@ the source text. Both rendering modes use the corrected offsets.
 | Canonical JSONL batch | Available from PyPI | `meddeid batch` writes results and a sidecar manifest. |
 | HTTP API | Available from PyPI and GHCR | `meddeid-server` exposes single, batch, and health endpoints. It is an application server, not a complete production security boundary. |
 | PyTorch devices | AMD64 and ARM64 CPU image; native Apple MPS; AMD64 PyTorch/CUDA image recipe | Device selection supports `cpu`, `mps`, and `cuda`; MPS was validated natively on an M4 Pro, while the CUDA image has its own T4 validation and publishing gate. |
-| PyPI install | Available | For `meddeid==0.4.4`, pin `meddeid-core` and `meddeid-language-en` at `0.2.4` and `meddeid-language-nl` at `0.2.5`. |
+| PyPI install | Available | For `meddeid==0.4.4`, pin `meddeid-core` and `meddeid-language-en` at `0.2.4` and `meddeid-language-nl` at `0.2.6`. |
 | PyTorch CPU container | Available | `ghcr.io/stighellemans/meddeid-api:0.4.4` supports AMD64 and ARM64 and contains no model weights; the selected revision is cached on first use. |
 | PyTorch CUDA container | AMD64 | The tag is `ghcr.io/stighellemans/meddeid-api:0.4.4-cuda12.9`. The CUDA Compose configuration requires the selected NVIDIA device. |
 | Local Compose evaluation | Available | `./scripts/start-local.sh` generates authentication, pulls, starts, and health-checks the local service with a browser UI. Production operators use Compose directly. |

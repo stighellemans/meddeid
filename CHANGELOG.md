@@ -5,7 +5,8 @@ semantic versioning while pre-1.0 versions may still refine public contracts.
 
 ## [0.4.4] - 2026-12-14
 
-- Require `meddeid-language-nl>=0.2.5,<0.3` so Dutch detections are disjoint before rendering. This fixes broken labels in default output and HTTP 422 errors with custom rendering. Reprocess affected documents from their source text to regenerate the detections.
+- Require `meddeid-language-nl>=0.2.6,<0.3` so Dutch detections are disjoint before rendering. This fixes broken labels in default output and HTTP 422 errors with custom rendering. Reprocess affected documents from their source text to regenerate the detections.
+- Use the same Dutch age label for a written age and a birth date when a document date is available, for example `[47 jaar]`.
 - Keep internal known-value provenance out of single and batch HTTP responses so that recovered identifiers pass response validation.
 
 ## [0.4.3] - 2026-11-21

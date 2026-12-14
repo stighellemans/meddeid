@@ -101,7 +101,7 @@ def test_custom_policy_is_used_by_the_language_profile() -> None:
 def test_dutch_and_english_share_semantic_age_granularity() -> None:
     instance = engine()
     cases = (
-        (get_profile("nl-BE"), "14/09/2022", "14/05/2026", "[3 jaar, 7 maanden oud]"),
+        (get_profile("nl-BE"), "14/09/2022", "14/05/2026", "[3 jaar, 7 maanden]"),
         (get_english_profile("en-GB"), "14/09/2022", "14/05/2026", "[3 years, 7 months old]"),
     )
     for profile, birthdate, document_date, expected in cases:
