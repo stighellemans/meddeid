@@ -3,6 +3,10 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
+## Unreleased
+
+- Keep internal known-value provenance out of single and batch HTTP responses so that recovered identifiers pass response validation.
+
 ## [0.4.3] - 2026-11-21
 
 - Ship the stable rendering API with core and language profiles 0.2.4. The Triton gateway supports the existing Dutch and English plans on T4 and Ampere+ GPUs.

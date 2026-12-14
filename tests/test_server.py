@@ -74,6 +74,34 @@ class FakeEngine:
         self.closed = True
 
 
+def test_known_value_origin_stays_internal_for_single_and_batch_rendering() -> None:
+    span = {"begin": 0, "end": 3, "text": "123", "label": "ID:Patient", "category": "ID",
+                "subtype": "Patient", "origin": "known_value", "replacement": "[ID:Patient]"}
+
+    class KnownValueEngine(FakeEngine):
+        def __call__(self, text, *, metadata):
+            result = super().__call__(text, metadata=metadata)
+            result.spans = [span]
+            result.deid_text = span["replacement"]
+            return result
+
+    with TestClient(create_app(engine=KnownValueEngine())) as client:
+        for options in ({}, {"render": {"keep_original": ["Date", "Organization"]}}):
+            document = {"text": "123", **options}
+            single = client.post("/deidentify", json=document)
+            batch = client.post(
+                "/deidentify-batch",
+                json={"documents": [{"document_id": "test", **document}]},
+            )
+            assert single.status_code == batch.status_code == 200
+            for response in (single.json(), batch.json()["documents"][0]):
+                assert response["deid_text"] == "[ID:Patient]"
+                assert "origin" not in response["spans"][0]
+                assert ("replacement" in response["spans"][0]) == ("render" not in options)
+    assert span["origin"] == "known_value"
+    assert span["replacement"] == "[ID:Patient]"
+
+
 def test_server_validates_input_and_reports_model_health() -> None:
     engine = FakeEngine()
     with TestClient(create_app(engine=engine, max_input_chars=12)) as client:

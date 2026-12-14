@@ -689,6 +689,13 @@ def create_app(
             raise RuntimeError(
                 "inference result is missing required provenance metadata"
             )
+        # Caller-supplied values carry an internal origin. Keep it on the
+        # Python result, outside the strict HTTP span schema.
+        omit = {"origin"} if document.render is None else {"origin", "replacement"}
+        response_spans = [
+            {key: value for key, value in span.items() if key not in omit}
+            for span in result.spans
+        ]
         if document.render is not None:
             from meddeid_core.rendering import apply_spans
 
@@ -714,12 +721,12 @@ def create_app(
             # date statistics produced by the default policy describe a different text.
             return {
                 "deid_text": rendered,
-                "spans": [{k: v for k, v in span.items() if k != "replacement"} for span in result.spans],
+                "spans": response_spans,
                 "provenance": provenance,
             }
         return {
             "deid_text": result.deid_text,
-            "spans": result.spans,
+            "spans": response_spans,
             "processing": getattr(result, "processing", None) or None,
             "warnings": getattr(result, "warnings", []),
             "provenance": provenance,
