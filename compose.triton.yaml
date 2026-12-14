@@ -2,7 +2,7 @@ name: meddeid-triton
 
 services:
   plan:
-    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-triton-gateway:0.4.4}
+    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-triton-gateway:0.4.5}
     user: "0:0"
     entrypoint:
       - python
@@ -90,7 +90,7 @@ services:
     restart: unless-stopped
 
   meddeid:
-    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-triton-gateway:0.4.4}
+    image: ${MEDDEID_API_IMAGE:-ghcr.io/stighellemans/meddeid-triton-gateway:0.4.5}
     command: ["python", "-m", "meddeid.triton_gateway"]
     depends_on:
       triton:

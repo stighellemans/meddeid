@@ -18,7 +18,7 @@ hospital's registry and record its digest. The digest lets IT pull the exact
 image you tested. Supply the approved Nginx image digest, the private model
 bundle, matching Python wheels and a synthetic test case. The compatibility
 guide lists the packages for the server and the smaller set the Databricks job
-needs. [MedDeID 0.4.4 versions and install commands](../../reference/compatibility.md#meddeid-044)
+needs. [MedDeID 0.4.5 versions and install commands](../../reference/compatibility.md#meddeid-044)
 
 The Compose file in this recipe runs PyTorch. Hospitals using TensorRT have
 an additional build step for the private model. [Prepare a private TensorRT plan](#if-you-use-tensorrt)

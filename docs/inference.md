@@ -7,23 +7,23 @@ recovery, and response contract. Only the neural runtime changes.
 
 ## Inference options
 
-The versions below match the 0.4.4 release. For Dutch notes, upgrade the
+The versions below match the 0.4.5 release. For Dutch notes, upgrade the
 service that runs detection and process affected documents again from
 the source text. Both rendering modes use the corrected offsets.
 
 | Path | Distribution | Notes |
 |---|---|---|
 | Public model bundles | Available | `stighellemans/meddeid-dutch-synth` and `stighellemans/meddeid-english-synth` can be downloaded without authentication. |
-| Python API | Available from PyPI | Install `meddeid==0.4.4`; dependencies resolve from PyPI. |
+| Python API | Available from PyPI | Install `meddeid==0.4.5`; dependencies resolve from PyPI. |
 | Single-file CLI | Available from PyPI | `meddeid deidentify` uses the same local engine. |
 | Canonical JSONL batch | Available from PyPI | `meddeid batch` writes results and a sidecar manifest. |
 | HTTP API | Available from PyPI and GHCR | `meddeid-server` exposes single, batch, and health endpoints. It is an application server, not a complete production security boundary. |
 | PyTorch devices | AMD64 and ARM64 CPU image; native Apple MPS; AMD64 PyTorch/CUDA image recipe | Device selection supports `cpu`, `mps`, and `cuda`; MPS was validated natively on an M4 Pro, while the CUDA image has its own T4 validation and publishing gate. |
-| PyPI install | Available | For `meddeid==0.4.4`, pin `meddeid-core` and `meddeid-language-en` at `0.2.4` and `meddeid-language-nl` at `0.2.6`. |
-| PyTorch CPU container | Available | `ghcr.io/stighellemans/meddeid-api:0.4.4` supports AMD64 and ARM64 and contains no model weights; the selected revision is cached on first use. |
-| PyTorch CUDA container | AMD64 | The tag is `ghcr.io/stighellemans/meddeid-api:0.4.4-cuda12.9`. The CUDA Compose configuration requires the selected NVIDIA device. |
+| PyPI install | Available | For `meddeid==0.4.5`, pin `meddeid-core` and `meddeid-language-en` at `0.2.4` and `meddeid-language-nl` at `0.2.7`. |
+| PyTorch CPU container | Available | `ghcr.io/stighellemans/meddeid-api:0.4.5` supports AMD64 and ARM64 and contains no model weights; the selected revision is cached on first use. |
+| PyTorch CUDA container | AMD64 | The tag is `ghcr.io/stighellemans/meddeid-api:0.4.5-cuda12.9`. The CUDA Compose configuration requires the selected NVIDIA device. |
 | Local Compose evaluation | Available | `./scripts/start-local.sh` generates authentication, pulls, starts, and health-checks the local service with a browser UI. Production operators use Compose directly. |
-| TensorRT/Triton deployment | The 0.4.4 gateway uses the published 0.4.0 runtime and model plans | Compose selects the Dutch or English plan for T4 or Ampere-and-newer GPUs. |
+| TensorRT/Triton deployment | The 0.4.5 gateway uses the published 0.4.0 runtime and model plans | Compose selects the Dutch or English plan for T4 or Ampere-and-newer GPUs. |
 | Hosted demo | Available for non-sensitive text | The [MedDeID interactive demo](https://huggingface.co/spaces/stighellemans/meddeid-demo) offers Dutch and English selection. Do not submit patient information. |
 | Managed clinical endpoint | Not available | No managed service for sensitive clinical text is provided. |
 
@@ -33,14 +33,14 @@ Install all Python interfaces from PyPI:
 python -m pip install 'meddeid[server]'
 ```
 
-The `server` extra includes every implemented interface. Add `==0.4.4` when an
+The `server` extra includes every implemented interface. Add `==0.4.5` when an
 exact package version is required. Docker users can pull the release directly:
 
 ```bash
-docker pull ghcr.io/stighellemans/meddeid-api:0.4.4
+docker pull ghcr.io/stighellemans/meddeid-api:0.4.5
 ```
 
-For the patient-scoped rendering API, install MedDeID 0.4.4 with the matching language profiles.
+For the patient-scoped rendering API, install MedDeID 0.4.5 with the matching language profiles.
 For a private TensorRT model, build and validate a plan for the target GPU.
 [Package and image versions](../site/docs/reference/compatibility.md)
 
@@ -351,7 +351,7 @@ Response:
     "contract_version": "meddeid.inference-provenance.v1",
     "software": {
       "name": "meddeid",
-      "version": "0.4.4"
+      "version": "0.4.5"
     },
     "model": {
       "name": "meddeid-dutch-synth",
@@ -378,7 +378,7 @@ research JSONL remains independently extensible outside the serving contract.
 
 Starting with 0.4.3rc4, both HTTP endpoints accept optional `render` settings
 on each input document. The distributed RC4 wheel accepts the older
-`metadata.date_shift_days` field. The 0.4.4 gateway rejects its
+`metadata.date_shift_days` field. The 0.4.5 gateway rejects its
 presence with HTTP 422, including null and requests without `render`.
 Remove it from every batch item. For shifted dates, enable `render.date_replacement` and supply
 `render.pseudonymization_scope` or a signed `render.date_offset_override`.
@@ -531,8 +531,8 @@ Triton package, headers, and static archives. Its version contract is:
 ghcr.io/stighellemans/meddeid-api:<meddeid-version>-cuda<cuda-version>
 ```
 
-The 0.4.4 AMD64 CUDA image is
-`ghcr.io/stighellemans/meddeid-api:0.4.4-cuda12.9`. A host must provide a
+The 0.4.5 AMD64 CUDA image is
+`ghcr.io/stighellemans/meddeid-api:0.4.5-cuda12.9`. A host must provide a
 compatible NVIDIA driver, Docker Engine, and NVIDIA Container Toolkit. Copy
 `.env.cuda.example`, inject a real API key, and use the CUDA overlay:
 
