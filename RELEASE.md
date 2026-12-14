@@ -1,5 +1,25 @@
 # Release runbook
 
+## MedDeID 0.4.4
+
+1. Publish the Python package `meddeid-language-nl` 0.2.5 first. Check that
+   the tagged commit matches the Dutch revision in `pyproject.toml`, CI and
+   the image builds. Core and English stay at 0.2.4.
+2. Build the runtime wheel and source distribution and run `twine check`.
+   Test a clean server install and an upgrade from 0.4.3 with Dutch 0.2.4.
+   In both environments check `python -m pip check` and the Dutch version.
+3. Test both HTTP endpoints with synthetic overlapping Dutch detections.
+   Check the default output and a request that keeps event dates. The
+   identifier after the date must remain fully masked in both responses.
+4. With green CI and the T4 runner ready, push the signed runtime tag
+   `v0.4.4` to build PyPI, CPU, CUDA 12.9 and Triton gateway artifacts.
+   Repeat the installation tests from PyPI. Reuse the 0.4.0 Triton runtime
+   and plans. Validate both public models on T4 and Ampere+ hardware and
+   record the image and plan digests before marking the release as latest.
+5. Publishing the latest GitHub release deploys its documentation. If an
+   existing release is promoted later, run Pages on its tag and check the
+   installation instructions on the live site.
+
 ## MedDeID 0.4.3
 
 Release core 0.2.4, the Dutch and English Python profiles 0.2.4, then

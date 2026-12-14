@@ -74,6 +74,82 @@ class FakeEngine:
         self.closed = True
 
 
+def test_known_value_origin_stays_internal_for_single_and_batch_rendering() -> None:
+    span = {
+        "begin": 0,
+        "end": 3,
+        "text": "123",
+        "label": "ID:Patient",
+        "category": "ID",
+        "subtype": "Patient",
+        "origin": "known_value",
+        "replacement": "[ID:Patient]",
+    }
+
+    class KnownValueEngine(FakeEngine):
+        def __call__(self, text, *, metadata):
+            result = super().__call__(text, metadata=metadata)
+            result.spans = [span]
+            result.deid_text = span["replacement"]
+            return result
+
+    with TestClient(create_app(engine=KnownValueEngine())) as client:
+        for options in ({}, {"render": {"keep_original": ["Date", "Organization"]}}):
+            document = {"text": "123", **options}
+            single = client.post("/deidentify", json=document)
+            batch = client.post(
+                "/deidentify-batch",
+                json={"documents": [{"document_id": "test", **document}]},
+            )
+            assert single.status_code == batch.status_code == 200
+            for response in (single.json(), batch.json()["documents"][0]):
+                assert response["deid_text"] == "[ID:Patient]"
+                assert "origin" not in response["spans"][0]
+                assert ("replacement" in response["spans"][0]) == ("render" not in options)
+    assert span["origin"] == "known_value"
+    assert span["replacement"] == "[ID:Patient]"
+
+
+def test_dutch_profile_repairs_boundaries_before_both_http_renderers() -> None:
+    from meddeid.api import redact
+    from meddeid.language import resolve_language_profile
+
+    profile = resolve_language_profile("nl-BE")
+
+    class DutchEngine(FakeEngine):
+        def __call__(self, text, *, metadata):
+            result = super().__call__(text, metadata=metadata)
+            # The recognizer placed the last two year digits inside the ID.
+            raw = [
+                dict(begin=0, end=8, text=text[:8], label="Date", category="Date"),
+                dict(
+                    begin=8, end=len(text), text=text[8:],
+                    label="ID:Patient", category="ID", subtype="Patient",
+                ),
+            ]
+            result.spans = profile.post_process_spans(raw, text, metadata)
+            result.deid_text = redact(text, result.spans)
+            return result
+
+    with TestClient(create_app(engine=DutchEngine())) as client:
+        for options, expected_date in (
+            ({}, "[Date]"),
+            ({"render": {"keep_original": ["Date"]}}, "17/04/2025"),
+        ):
+            document = {"text": "17/04/2025\n25B1234", **options}
+            single = client.post("/deidentify", json=document)
+            batch = client.post(
+                "/deidentify-batch",
+                json={"documents": [{"document_id": "test", **document}]},
+            )
+            assert single.status_code == batch.status_code == 200
+            for response in (single.json(), batch.json()["documents"][0]):
+                assert response["deid_text"] == f"{expected_date}\n[ID:Patient]"
+                assert [(s["begin"], s["end"]) for s in response["spans"]] == [
+                    (0, 10), (11, 18)
+                ]
+
+
 def test_server_validates_input_and_reports_model_health() -> None:
     engine = FakeEngine()
     with TestClient(create_app(engine=engine, max_input_chars=12)) as client:
