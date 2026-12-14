@@ -13,7 +13,7 @@ use its detections to produce text?
 
 Install the `meddeid-core==0.2.4` package, the Dutch language wheel and
 `azure-keyvault-secrets` in the job environment. Put the example Python file
-on the job's import path. [Release installation commands](../../reference/compatibility.md#meddeid-043) · [Databricks example](databricks_example.py)
+on the job's import path. [Release installation commands](../../reference/compatibility.md#meddeid-044) · [Databricks example](databricks_example.py)
 
 The example makes a repeatable alias for a patient name. For that it needs a
 secret **mapping key**. Store at least 32 random bytes as hexadecimal in a

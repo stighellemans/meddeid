@@ -3,8 +3,9 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
-## Unreleased
+## [0.4.4] - 2026-12-14
 
+- Require `meddeid-language-nl>=0.2.5,<0.3` so Dutch detections are disjoint before rendering. This fixes broken labels in default output and HTTP 422 errors with custom rendering. Reprocess affected documents from their source text to regenerate the detections.
 - Keep internal known-value provenance out of single and batch HTTP responses so that recovered identifiers pass response validation.
 
 ## [0.4.3] - 2026-11-21
