@@ -16,6 +16,9 @@
    Repeat the installation tests from PyPI. Reuse the 0.4.0 Triton runtime
    and plans. Validate both public models on T4 and Ampere+ hardware and
    record the image and plan digests before marking the release as latest.
+5. Publishing the latest GitHub release deploys its documentation. If an
+   existing release is promoted later, run Pages on its tag and check the
+   installation instructions on the live site.
 
 ## MedDeID 0.4.3
 
