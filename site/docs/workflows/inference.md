@@ -101,6 +101,34 @@ caregiver name, can help detect identifiers the model missed. It is applied
 during local post-processing and is not added to the model input. Incorrect
 metadata can cause unnecessary redaction, so validate it carefully.
 
+### Distinguish patients from caregivers
+
+When a patient and a caregiver share a surname, include each person's
+given name and family name with the note. MedDeID can then recognize
+initials, middle names and names written surname first.
+
+If the same mention could refer to both people, MedDeID treats it as the
+patient and returns a `patient_caregiver_name_conflict` warning. Review
+that note. The warning contains no names.
+
+Run this example before closing the deidentifier above.
+
+```python
+result = deidentifier(
+    "Voorbeeld, Alex M. / Dr. Robin Voorbeeld",
+    metadata={
+        "patient": {"given_name": "Alex", "family_name": "Voorbeeld"},
+        "caregivers": [{"given_name": "Robin", "family_name": "Voorbeeld"}],
+    },
+)
+patient_only = result.render(categories=["Name:Patient"])
+# [Name:Patient] / Dr. Robin Voorbeeld
+```
+
+Here we mask only the patient to show the distinction. Use the default
+settings to mask both names. To update previous results, process the
+original notes again. Rendering stored detections keeps the old labels.
+
 ## Make a run reproducible
 
 Inspect the resolved model identity, profiles, and files:

@@ -23,6 +23,7 @@ from .model_inspection import (
     requested_revision_label,
 )
 from .model_source import resolve_model_source
+from .patient_names import NAME_CONFLICT, post_process_with_patient_names
 from .pipeline import DeidentificationPipeline
 from .runtime.base import InferenceRuntime
 
@@ -418,10 +419,22 @@ class Deidentifier:
                 )
                 prediction_offset = next_offset
                 raw = self.pipeline.decode_document(state)
-                spans = profile.post_process_spans(raw.spans, text, document_metadata)
+                spans, name_conflict = post_process_with_patient_names(
+                    profile, raw.spans, text, document_metadata
+                )
                 spans, warnings, processing = self._apply_replacements(
                     text, spans, document_metadata, profile
                 )
+                if name_conflict:
+                    warnings.append(
+                        {
+                            "code": NAME_CONFLICT,
+                            "message": (
+                                "A name matches both patient and caregiver metadata. "
+                                "Patient classification takes priority."
+                            ),
+                        }
+                    )
                 results.append(
                     DeidentificationResult(
                         text=text,
