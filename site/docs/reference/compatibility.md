@@ -20,14 +20,16 @@ normally selects the compatible supporting packages for you.
 <span id="meddeid-044"></span>
 <span id="meddeid-045"></span>
 
-## MedDeID 0.5.0
+<span id="meddeid-050"></span>
+
+## MedDeID 0.5.1
 
 The default Python installation and the CPU container use PyTorch. To try
 [OpenVINO for Dutch notes](../workflows/openvino.md), use the Python extra
 on x86-64 with Python 3.11 or newer. The GPU images keep their existing
 versions in the [image table](#choose-a-container-tag-or-digest).
 
-For Dutch notes, upgrade the service that runs detection. MedDeID 0.5.0
+For Dutch notes, upgrade the service that runs detection. MedDeID 0.5.1
 requires Dutch profile 0.2.7 or later in the 0.2 series. If an older
 response contains overlapping detections, process the original note again.
 Updating a client cannot repair stored offsets.
@@ -45,7 +47,7 @@ package with its server extra. To reproduce this release exactly, pin both
 profiles and core.
 
 ```bash
-python -m pip install 'meddeid[server]==0.5.0' 'meddeid-core==0.2.4' \
+python -m pip install 'meddeid[server]==0.5.1' 'meddeid-core==0.2.4' \
   'meddeid-language-en==0.2.4' 'meddeid-language-nl==0.2.7'
 ```
 
@@ -95,7 +97,7 @@ If you are choosing a runtime rather than looking up a version, start with the
 
 | Image | Version tag | Pinning |
 |---|---|---|
-| `ghcr.io/stighellemans/meddeid-api` | `0.5.0` | Resolve and pin with `docker buildx imagetools inspect` |
+| `ghcr.io/stighellemans/meddeid-api` | `0.5.1` | Resolve and pin with `docker buildx imagetools inspect` |
 | `ghcr.io/stighellemans/meddeid-api` (PyTorch CUDA) | `0.4.5-cuda12.9` | Resolve and pin the GPU tag independently from the CPU image |
 | `ghcr.io/stighellemans/meddeid-triton-gateway` | `0.4.5` | Weight-free API gateway; Compose connects it to Triton |
 | `ghcr.io/stighellemans/meddeid-triton-runtime` | `0.4.0-trt26.07` | Weight-free Triton runtime for the matching release stack |

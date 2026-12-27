@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from . import __version__
 from .api import Deidentifier
+from .patient_names import NAME_CONFLICT
 
 DEFAULT_MAX_INPUT_CHARS = 20_000
 DEFAULT_MAX_BATCH_DOCUMENTS = 32
@@ -723,11 +724,19 @@ def create_app(
                 raise HTTPException(422, detail={"code": "invalid_render", "message": str(exc)}) from exc
             # Retain the original detections for further CPU views. Replacements and
             # date statistics produced by the default policy describe a different text.
-            return {
+            response = {
                 "deid_text": rendered,
                 "spans": response_spans,
                 "provenance": provenance,
             }
+            # Identity conflicts describe the detections under every render policy.
+            conflicts = [
+                warning for warning in getattr(result, "warnings", [])
+                if warning["code"] == NAME_CONFLICT
+            ]
+            if conflicts:
+                response["warnings"] = conflicts
+            return response
         return {
             "deid_text": result.deid_text,
             "spans": response_spans,

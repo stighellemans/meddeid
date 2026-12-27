@@ -10,7 +10,7 @@ Use Python 3.11 or newer on an x86-64 computer. Run these commands in your
 [Python environment](../start/quickstart.md#install).
 
 ```bash
-python -m pip install "meddeid[openvino]==0.5.0"
+python -m pip install "meddeid[openvino]==0.5.1"
 meddeid deidentify --model stighellemans/meddeid-dutch-synth --backend openvino --text "Jan Peeters kwam op controle."
 ```
 
@@ -37,8 +37,8 @@ switching.
 ## Use it in an application
 
 - **Python** — Add `backend="openvino"` to `Deidentifier.from_pretrained(...)`.
-- **Shared service** — Install `meddeid[server,openvino]==0.5.0` on the server
+- **Shared service** — Install `meddeid[server,openvino]==0.5.1` on the server
   and select OpenVINO there. Clients can keep sending the same requests.
 - **English notes or Apple silicon** — Use the default PyTorch setup.
 
-[Server settings, offline setup and test results](https://github.com/stighellemans/meddeid/blob/v0.5.0/docs/openvino.md)
+[Server settings, offline setup and test results](https://github.com/stighellemans/meddeid/blob/v0.5.1/docs/openvino.md)

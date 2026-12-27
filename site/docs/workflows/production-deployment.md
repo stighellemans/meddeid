@@ -15,7 +15,7 @@ approved client -> your application -> MedDeID API -> local model
 
 The examples use the stable rendering API. This gateway rejects the
 retired metadata field on single and batch requests. Use the images tagged for this release.
-[Check gateway versions](../reference/compatibility.md#meddeid-050) · [Prepare a hospital deployment](hospital/deploy-service.md#choose-the-release)
+[Check gateway versions](../reference/compatibility.md#meddeid-051) · [Prepare a hospital deployment](hospital/deploy-service.md#choose-the-release)
 
 ## Choose how the calling job authenticates
 
@@ -227,7 +227,7 @@ The CPU container below uses PyTorch.
 
 Choose the backend for the hardware your organization will operate. The
 gateway version determines whether the service accepts `render`. The
-image commands below use the 0.5.0 checkout with the existing 0.4.5 GPU images. For a private hospital service,
+image commands below use the 0.5.1 checkout with the existing 0.4.5 GPU images. For a private hospital service,
 use the [hospital deployment instructions](hospital/deploy-service.md#choose-the-release).
 
 | Deployment                                       | Requirements                                     | Online response\* | Batch speed\* | Choose when                                            |
@@ -270,7 +270,7 @@ The CPU image is the easiest starting point and supports both AMD64 and ARM64.
 Install Docker, clone the repository, and create a private environment file:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/stighellemans/meddeid.git
+git clone --branch v0.5.1 https://github.com/stighellemans/meddeid.git
 cd meddeid
 cp .env.example .env.cpu
 chmod 600 .env.cpu
@@ -304,7 +304,7 @@ deployment tied to one specific GPU model. The host needs an NVIDIA driver,
 Docker Engine, and NVIDIA Container Toolkit.
 
 ```bash
-git clone --branch v0.5.0 https://github.com/stighellemans/meddeid.git
+git clone --branch v0.5.1 https://github.com/stighellemans/meddeid.git
 cd meddeid
 cp .env.cuda.example .env.cuda
 chmod 600 .env.cuda
@@ -335,7 +335,7 @@ Choose this option when you want the fastest tested deployment. Install Docker,
 the NVIDIA driver, and NVIDIA Container Toolkit, then create the configuration:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/stighellemans/meddeid.git
+git clone --branch v0.5.1 https://github.com/stighellemans/meddeid.git
 cd meddeid
 cp .env.triton.example .env.triton
 chmod 600 .env.triton
@@ -424,7 +424,7 @@ docker compose \
 
 #### Use an institution-specific model
 
-For a **0.5.0** build, start from the tagged source on the target host,
+For a **0.5.1** build, start from the tagged source on the target host,
 select its private plan catalog and build the matching gateway. Use the local
 image, local model and local plan overrides together when starting that stack.
 [Prepare the private model catalog](hospital/deploy-service.md#if-you-use-tensorrt)
@@ -509,7 +509,7 @@ Desktop cannot pass it into the Linux MedDeID container, so install and run the
 server directly:
 
 ```bash
-git clone --branch v0.5.0 https://github.com/stighellemans/meddeid.git
+git clone --branch v0.5.1 https://github.com/stighellemans/meddeid.git
 cd meddeid
 python -m pip install '.[server]'
 cp server.env.example meddeid-server.env

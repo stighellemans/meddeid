@@ -2,8 +2,8 @@ name: Triton gateway image
 
 on:
   push:
-    # 0.5.0 releases Python and CPU only. Keep the validated GPU images.
-    tags: ["v*", "!v0.5.0"]
+    # 0.5.0 and 0.5.1 release Python and CPU only. Keep the validated GPU images.
+    tags: ["v*", "!v0.5.0", "!v0.5.1"]
   pull_request:
     paths:
       - deploy/triton-gateway.Dockerfile

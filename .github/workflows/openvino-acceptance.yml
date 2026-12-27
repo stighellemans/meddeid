@@ -1,0 +1,58 @@
+name: OpenVINO acceptance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/openvino-acceptance.yml"
+      - "scripts/openvino_*.py"
+      - "src/meddeid/patient_names.py"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      OPENVINO_TELEMETRY_OPTOUT: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Install pinned reference and build candidate
+        run: |
+          curl -fsSL --retry 3 https://github.com/stighellemans/meddeid/releases/download/v0.5.0/meddeid-0.5.0-windows-x64-py312.txt -o requirements-windows.txt
+          echo "dccd106ab55995fb7915d9362d3e34c60678a3057eb64cfabbb0a352bd65eb36  requirements-windows.txt" | sha256sum --check
+          python -m venv .venv
+          .venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r requirements-windows.txt
+          .venv/Scripts/python.exe -m pip check
+          python -m pip wheel --no-deps . -w dist
+      - name: Prepare public synthetic inputs
+        run: .venv/Scripts/python.exe -I scripts/openvino_fixtures.py fixtures
+      - name: Evaluate 0.5.0
+        run: |
+          .venv/Scripts/python.exe -I scripts/openvino_acceptance.py --model fixtures/model --synthetic fixtures/synthetic --report base.json --write-baseline reference.json
+      - name: Compare candidate on the same runner
+        run: |
+          .venv/Scripts/python.exe -m pip install --no-deps --force-reinstall dist/meddeid-*.whl
+          .venv/Scripts/python.exe -m pip check
+          .venv/Scripts/python.exe -I scripts/openvino_acceptance.py --model fixtures/model --synthetic fixtures/synthetic --report acceptance.json --compare reference.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: openvino-acceptance
+          path: acceptance.json
+          if-no-files-found: warn

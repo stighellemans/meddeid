@@ -3,7 +3,7 @@
 One detection run can produce several text variants.
 For example, one view can mask every detected identifier while another keeps
 event dates for an authorized timeline review. Both use offsets in the same
-original note. [Install the stable packages](../reference/compatibility.md#meddeid-050)
+original note. [Install the stable packages](../reference/compatibility.md#meddeid-051)
 
 ## Request one text from the gateway
 

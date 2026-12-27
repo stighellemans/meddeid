@@ -7,7 +7,7 @@ Choose the path that matches how you intend to use MedDeID:
 | De-identify a note or a batch of files | [Run MedDeID locally](#run-meddeid-locally) |
 | Process Dutch notes faster without a GPU | [Try OpenVINO](../workflows/openvino.md) |
 | Add de-identification to a Python application | [Use the Python API](#use-the-python-api) |
-| Call a gateway or reuse detections on CPU | [Install the release packages](../reference/compatibility.md#meddeid-050) and [render a note](../workflows/rendering.md) |
+| Call a gateway or reuse detections on CPU | [Install the release packages](../reference/compatibility.md#meddeid-051) and [render a note](../workflows/rendering.md) |
 | Explore the browser interface or HTTP API | [Try MedDeID in your browser](#try-meddeid-in-your-browser) |
 | Operate a shared institutional service | [Choose a runtime](../workflows/production-deployment.md) or [install the hospital service and connect Databricks](../workflows/hospital/index.md) |
 
@@ -21,12 +21,12 @@ requires Python 3.10 or newer but does not require writing Python code.
 
 ### Install
 
-Install MedDeID 0.5.0 from PyPI. See the [component versions](../reference/compatibility.md#meddeid-050) for a pinned deployment.
+Install MedDeID 0.5.1 from PyPI. See the [component versions](../reference/compatibility.md#meddeid-051) for a pinned deployment.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'meddeid==0.5.0'
+python -m pip install 'meddeid==0.5.1'
 meddeid models
 ```
 
@@ -86,7 +86,7 @@ Install and start Docker Desktop. For the published image, use its matching
 Compose files.
 
 ```bash
-git clone --branch v0.5.0 https://github.com/stighellemans/meddeid.git
+git clone --branch v0.5.1 https://github.com/stighellemans/meddeid.git
 cd meddeid
 ```
 
