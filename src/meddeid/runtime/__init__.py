@@ -6,15 +6,20 @@ from .base import InferenceRuntime
 
 if TYPE_CHECKING:
     from .microbatch import MicroBatchRuntime
+    from .openvino import OpenVINORuntime
     from .torch import TorchRuntime
     from .triton import TritonRuntime
 
-__all__ = ["InferenceRuntime", "MicroBatchRuntime", "TorchRuntime", "TritonRuntime"]
+__all__ = ["InferenceRuntime", "MicroBatchRuntime", "OpenVINORuntime", "TorchRuntime", "TritonRuntime"]
 
 
 def __getattr__(name: str) -> Any:
     """Keep the public runtime imports while avoiding optional eager imports."""
 
+    if name == "OpenVINORuntime":
+        from .openvino import OpenVINORuntime
+
+        return OpenVINORuntime
     if name == "TorchRuntime":
         from .torch import TorchRuntime
 

@@ -62,6 +62,7 @@ def resolve_model_source(
     token: str | bool | None = None,
     local_files_only: bool = False,
     include_weights: bool = True,
+    include_openvino: bool = False,
     on_status: StatusCallback | None = None,
 ) -> ResolvedModelSource:
     """Resolve a model directory while preserving the existing cache semantics."""
@@ -100,6 +101,11 @@ def resolve_model_source(
                     else MODEL_METADATA_ALLOW_PATTERNS
                 ),
             }
+            if include_openvino:
+                snapshot_kwargs["allow_patterns"].extend([
+                    "openvino/int8/manifest.json", "openvino/int8/model.xml",
+                    "openvino/int8/model.bin", "added_tokens.json",
+                ])
             download_progress = None
             silent_progress = None
             snapshot_parameters = signature(snapshot_download).parameters

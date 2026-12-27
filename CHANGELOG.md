@@ -3,6 +3,10 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
+## [0.5.0rc1] - Unreleased
+
+- Add optional OpenVINO INT8 CPU inference through Python, CLI and HTTP with a verified model directory, startup check and length-grouped windows. PyTorch remains the default.
+
 ## [0.4.5] - 2026-12-14
 
 - Require Dutch profile 0.2.7 or later in the 0.2 series. This covers digit-led identifiers immediately after a numeric date when only the suffix was detected. Reprocess the original documents to update existing detections and output.

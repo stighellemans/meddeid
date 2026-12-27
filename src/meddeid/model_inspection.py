@@ -12,6 +12,7 @@ from meddeid_core.age_policy import AgeGranularityPolicy, load_age_granularity_p
 from .bundle import ModelBundle, load_model_bundle
 from .language import installed_language_profile_packages, resolve_language_profile
 from .model_source import ResolvedModelSource, resolve_model_source
+from .openvino_artifact import IR_DIR, validate_ir
 
 
 def package_versions() -> dict[str, str | None]:
@@ -40,8 +41,10 @@ def model_file_inventory(
     *,
     source_is_local: bool,
     offline: bool,
+    backend: str = "torch",
 ) -> dict[str, Any]:
     root = bundle.manifest_path.parent.absolute()
+    weights = root / IR_DIR / "model.bin" if backend == "openvino" else bundle.checkpoint_path
     files = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -58,8 +61,8 @@ def model_file_inventory(
         "offline_enforced": offline,
         "root_path": str(root),
         "manifest_path": str(bundle.manifest_path.absolute()),
-        "weights_path": str(bundle.checkpoint_path.absolute()),
-        "weights_present": bundle.checkpoint_path.is_file(),
+        "weights_path": str(weights.absolute()),
+        "weights_present": weights.is_file(),
         "files": files,
     }
 
@@ -67,6 +70,7 @@ def model_file_inventory(
 def inspect_model(
     model: str | Path,
     *,
+    backend: str = "torch",
     revision: str | None = None,
     cache_dir: str | Path | None = None,
     token: str | bool | None = None,
@@ -94,11 +98,17 @@ def inspect_model(
         cache_dir=cache_dir,
         token=token,
         local_files_only=local_files_only,
+        include_weights=backend == "torch",
+        include_openvino=backend == "openvino",
         on_status=on_status,
     )
     if on_status is not None:
         on_status("validating model bundle")
-    bundle = load_model_bundle(resolved.root / "bundle.json", validate_package=True)
+    bundle = load_model_bundle(
+        resolved.root / "bundle.json", validate_package=True, require_weights=backend == "torch"
+    )
+    if backend == "openvino":
+        validate_ir(bundle)
     profiles = tuple(
         resolve_language_profile(item.profile_id) for item in bundle.postprocess.profiles
     )
@@ -126,12 +136,13 @@ def inspect_model(
             "requested_revision": resolved.requested_revision_label,
             "resolved_revision": resolved.resolved_revision,
             "bundle_sha256": bundle.contract_hash(),
-            "weights_format": bundle.weights_format,
+            "weights_format": "openvino_ir" if backend == "openvino" else bundle.weights_format,
         },
         "model_files": model_file_inventory(
             bundle,
             source_is_local=resolved.source_is_local,
             offline=resolved.offline,
+            backend=backend,
         ),
         "contracts": {
             "language_profiles": [

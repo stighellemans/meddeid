@@ -193,11 +193,12 @@ class Deidentifier:
             "language_profile": {"profile_id": language_profile},
         }
 
-    def _model_file_inventory(self) -> dict[str, Any]:
+    def _model_file_inventory(self, backend: str = "torch") -> dict[str, Any]:
         return model_file_inventory(
             self.bundle,
             source_is_local=self.model_source_is_local,
             offline=self.offline,
+            backend=backend,
         )
 
     def _profile_for_document(self, metadata: dict[str, Any]) -> LanguageProfile:
@@ -218,6 +219,8 @@ class Deidentifier:
         token: str | bool | None = None,
         local_files_only: bool = False,
         backend: str = "torch",
+        openvino_precision: str = "int8",
+        cpu_threads: int = 4,
         triton_url: str | None = None,
         triton_timeout_seconds: float = 30.0,
         triton_transport: str = "json",
@@ -237,8 +240,13 @@ class Deidentifier:
                 on_status(message)
 
         backend = backend.strip().lower()
-        if backend not in {"torch", "triton"}:
-            raise ValueError("backend must be 'torch' or 'triton'")
+        if backend not in {"torch", "triton", "openvino"}:
+            raise ValueError("backend must be 'torch', 'triton' or 'openvino'")
+        if backend == "openvino":
+            if device is not None and device.strip().lower() != "cpu":
+                raise ValueError("OpenVINO INT8 requires device='cpu'")
+            if openvino_precision.strip().lower() != "int8":
+                raise ValueError("OpenVINO supports only int8 precision")
         policy = load_age_granularity_policy(age_granularity_config)
         if (
             isinstance(min_recommended_date_shift_days, bool)
@@ -255,6 +263,7 @@ class Deidentifier:
             token=token,
             local_files_only=local_files_only,
             include_weights=backend == "torch",
+            include_openvino=backend == "openvino",
             on_status=on_status,
         )
         root = resolved.root
@@ -275,6 +284,15 @@ class Deidentifier:
                 precision=torch_precision,
                 compile_mode=torch_compile_mode,
                 compile_dynamic=torch_compile_dynamic,
+            )
+        elif backend == "openvino":
+            emit("loading OpenVINO INT8 on CPU")
+            from .runtime.openvino import OpenVINORuntime
+
+            runtime = OpenVINORuntime(
+                bundle,
+                threads=cpu_threads,
+                max_windows_per_batch=32 if max_windows_per_batch is None else max_windows_per_batch,
             )
         else:
             emit("connecting to TensorRT through Triton")
@@ -299,6 +317,12 @@ class Deidentifier:
             age_granularity_config=policy,
             min_recommended_date_shift_days=min_recommended_date_shift_days,
         )
+        if backend == "openvino":
+            try:
+                runtime.verify(engine.pipeline)
+            except Exception:
+                runtime.close()
+                raise
         emit("ready")
         return engine
 
@@ -546,6 +570,8 @@ class Deidentifier:
 
     def model_info(self) -> dict[str, Any]:
         packages = self._package_versions()
+        runtime = self.runtime.healthcheck()
+        backend = runtime.get("backend", "torch")
         return {
             "model": {
                 "source": self.model_source,
@@ -554,9 +580,9 @@ class Deidentifier:
                 "requested_revision": self._requested_revision(),
                 "resolved_revision": self.resolved_revision,
                 "bundle_sha256": self.bundle.contract_hash(),
-                "weights_format": self.bundle.weights_format,
+                "weights_format": "openvino_ir" if backend == "openvino" else self.bundle.weights_format,
             },
-            "model_files": self._model_file_inventory(),
+            "model_files": self._model_file_inventory(backend),
             "contracts": {
                 "language_profiles": [
                     {"profile_id": profile.profile_id}
@@ -577,7 +603,7 @@ class Deidentifier:
                     self.min_recommended_date_shift_days
                 ),
             },
-            "runtime": {"checked": True, **self.runtime.healthcheck()},
+            "runtime": {"checked": True, **runtime},
             "environment": {
                 "python": platform.python_version(),
                 "platform": platform.platform(),

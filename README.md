@@ -13,6 +13,9 @@ authoritative for inference APIs, CLI options, service settings, and deployment.
 
 For a private deployment with Terraform, Nginx, Docker Compose and Databricks, follow the [hospital integration cookbook](https://stighellemans.github.io/meddeid/workflows/hospital/).
 
+The 0.5.0 release candidate adds [optional OpenVINO INT8 inference](docs/openvino.md)
+for converted x86-64 CPU bundles. PyTorch remains the default.
+
 ## Language support
 
 | Language | Language profiles | Public model |
