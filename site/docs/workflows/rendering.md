@@ -1,9 +1,9 @@
 # Render detected identifiers
 
-In **MedDeID 0.4.5**, one detection run can produce several text variants.
+One detection run can produce several text variants.
 For example, one view can mask every detected identifier while another keeps
 event dates for an authorized timeline review. Both use offsets in the same
-original note. [Install the stable packages](../reference/compatibility.md#meddeid-044)
+original note. [Install the stable packages](../reference/compatibility.md#meddeid-050)
 
 ## Request one text from the gateway
 

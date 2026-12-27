@@ -1,47 +1,48 @@
 # OpenVINO INT8 on CPU
 
-MedDeID 0.5.0rc1 supports pre-quantized dual-head OpenVINO IR bundles on
-x86-64 CPUs. Use Python 3.11 or newer with a compatible OpenVINO wheel.
-The offline Windows candidate targets CPython 3.12 x64. The base package
-still depends on PyTorch. OpenVINO runs only when explicitly selected.
+For a first run, follow the [short guide](../site/docs/workflows/openvino.md).
+OpenVINO is an opt-in Python backend for x86-64 CPUs. The standard CPU
+container uses PyTorch. Use Python 3.11 or later with an available OpenVINO
+wheel. The base package still depends on PyTorch.
 
-Install from this checkout for development.
+## Install and verify the Dutch model
 
 ```bash
-python -m pip install ".[server,openvino]"
+python -m pip install "meddeid[server,openvino]==0.5.0"
+meddeid model-info --model stighellemans/meddeid-dutch-synth --revision 4b32fe80929dd200a5a0d32e0b12857dd93a6db0 --backend openvino --verify-runtime
+```
+
+To stage a copy for a disconnected machine, download the pinned revision
+on a connected host, then transfer the directory together with the Python
+wheels for the target platform. The original PyTorch weights are optional.
+
+```bash
+hf download stighellemans/meddeid-dutch-synth --revision 4b32fe80929dd200a5a0d32e0b12857dd93a6db0 --exclude "model.safetensors" --local-dir ./model-int8
 meddeid model-info --model ./model-int8 --offline --backend openvino --verify-runtime
 ```
 
-The example requires a staged directory. The regular Safetensors checkpoint
-alone cannot serve INT8 requests. For an entirely local installation use the
-candidate wheelhouse and its hash-locked installer.
+## Measurements and limitations
 
-## Model preparation
+A four-vCPU Windows VM with Intel Xeon Gold 6246R, AVX-512 VNNI and four
+inference threads processed 178 synthetic documents as 212 inputs and 299
+windows. The comparison used the same Dutch checkpoint and median wall time
+over three runs per setting. It excludes PDF extraction and reconstruction.
+Quality was measured separately on 300 synthetic notes with 3,598 labels.
 
-Use a trusted, calibrated IR exported from the same checkpoint and tokenizer.
-The staging tool copies an existing quantized graph. It does not train,
-convert or calibrate weights. Supply a short synthetic sentence that the
-model recognizes as containing both an entity and ordinary words.
+| Runtime | Texts per request | Seconds | Exact F1 | Recall |
+|---|---:|---:|---:|---:|
+| PyTorch FP32 | 1 | 133.83 | 95.67% | 95.69% |
+| OpenVINO INT8 | 1 | 36.34 | 95.60% | 95.69% |
+| OpenVINO INT8 | 16 | 32.98 | 95.60% | 95.69% |
 
-```bash
-python -m deploy.stage_openvino --source ./original-model --xml ./ir/quant.xml \
-  --target ./model-int8 --probe "Jan Peeters kwam op 12 maart 1972 op controle."
-```
+A separate single run of 0.5.0rc1 with OpenVINO 2026.5.1 took 39.37 and
+35.75 seconds respectively. Both settings matched 3,443 labels exactly out
+of 3,605 predictions. These figures do not predict end-to-end processing time.
 
-The adjacent `quant.bin` contains the weights. The tool stages the original
-bundle metadata and tokenizer, plus `openvino/int8/model.xml`, `model.bin`
-and `manifest.json`. The latter records SHA-256 values for the staged model
-inputs and original checkpoint. The source checkpoint may be absent at
-runtime. Verify the origin and outer checksum of the package independently.
-Checksums alone cannot establish that the graph came from that checkpoint.
-
-The graph uses two dynamic rank-two INT32 inputs (`input_ids`,
-`attention_mask`) and two rank-three outputs (`bio_logits`, `label_logits`).
-Use an NNCF INT8 IR with FakeQuantize activation nodes. The CPU plugin uses
-one stream. Its FP32 hint applies to operations outside the quantized subgraph.
-The runtime validates shapes and finite scores and checks the synthetic probe
-before serving. A missing graph, unsupported device, failed probe or missing
-OpenVINO installation fails startup. There is no automatic switch to PyTorch.
+In the original comparison one organization was partially exposed relative
+to PyTorch, with no newly missed whole entities on the labeled set. On the
+timing set, 23 characters across four documents that PyTorch masked remained
+visible. These differences are a reason to compare individual spans locally.
 
 ## Python and HTTP
 
@@ -83,3 +84,30 @@ window follow the existing pipeline. Benchmark on the actual host, review
 newly exposed spans and validate representative local examples before rollout.
 To revert, select `torch` with the original full checkpoint and restart the
 service, or route the client back to the original instance.
+
+## Preparing a custom model
+
+Use a trusted, calibrated IR exported from the same checkpoint and tokenizer.
+The staging tool copies an existing quantized graph. It does not train,
+convert or calibrate weights. Supply a short synthetic sentence that the
+model recognizes as containing both an entity and ordinary words.
+
+```bash
+python -m deploy.stage_openvino --source ./original-model --xml ./ir/quant.xml \
+  --target ./model-int8 --probe "Jan Peeters kwam op 12 maart 1972 op controle."
+```
+
+The adjacent `quant.bin` contains the weights. The tool stages the original
+bundle metadata and tokenizer, plus `openvino/int8/model.xml`, `model.bin`
+and `manifest.json`. The latter records SHA-256 values for the staged model
+inputs and original checkpoint. The source checkpoint may be absent at
+runtime. Verify the origin and outer checksum of the package independently.
+Checksums alone cannot establish that the graph came from that checkpoint.
+
+The graph uses two dynamic rank-two INT32 inputs (`input_ids`,
+`attention_mask`) and two rank-three outputs (`bio_logits`, `label_logits`).
+Use an NNCF INT8 IR with FakeQuantize activation nodes. The CPU plugin uses
+one stream. Its FP32 hint applies to operations outside the quantized subgraph.
+The runtime validates shapes and finite scores and checks the synthetic probe
+before serving. A missing graph, unsupported device, failed probe or missing
+OpenVINO installation fails startup. There is no automatic switch to PyTorch.

@@ -265,7 +265,7 @@ its current multi-platform digest, record that digest in the deployment
 manifest, and pin the immutable digest in production:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/stighellemans/meddeid-api:0.4.5
+docker buildx imagetools inspect ghcr.io/stighellemans/meddeid-api:0.5.0
 ```
 
 ## Environment variable reference

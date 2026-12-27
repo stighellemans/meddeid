@@ -13,8 +13,8 @@ authoritative for inference APIs, CLI options, service settings, and deployment.
 
 For a private deployment with Terraform, Nginx, Docker Compose and Databricks, follow the [hospital integration cookbook](https://stighellemans.github.io/meddeid/workflows/hospital/).
 
-The 0.5.0 release candidate adds [optional OpenVINO INT8 inference](docs/openvino.md)
-for converted x86-64 CPU bundles. PyTorch remains the default.
+**Processing Dutch notes without a GPU?** [Try OpenVINO on a CPU](https://stighellemans.github.io/meddeid/workflows/openvino/).
+It can shorten processing time on x86-64 computers. PyTorch remains the default.
 
 ## Language support
 
@@ -174,7 +174,7 @@ meddeid deidentify note.txt \
   --language-profile en-GB
 ```
 
-The 0.4.5 HTTP API uses labels for detected event dates by default.
+The HTTP API uses labels for detected event dates by default.
 To shift them, set `render.date_replacement` to true and supply a patient
 scope or a fixed `render.date_offset_override`. Remove
 `metadata.date_shift_days` from clients during migration. The RC4 wheel

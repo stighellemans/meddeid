@@ -7,7 +7,8 @@ on:
         description: Candidate version; leave empty to use pyproject.toml
         required: false
   push:
-    tags: ["v*"]
+    # 0.5.0 releases Python and CPU only. Keep the validated GPU images.
+    tags: ["v*", "!v0.5.0"]
 
 permissions:
   contents: read

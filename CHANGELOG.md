@@ -3,9 +3,11 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
-## [0.5.0rc1] - Unreleased
+## [0.5.0] - 2026-12-27
 
-- Add optional OpenVINO INT8 CPU inference through Python, CLI and HTTP with a verified model directory, startup check and length-grouped windows. PyTorch remains the default.
+- Process Dutch notes faster on x86-64 CPUs with the optional OpenVINO INT8 backend. Install `meddeid[openvino]` and select `--backend openvino` with the Dutch model. PyTorch remains the default.
+- Verify model files and run a synthetic check at startup. Invalid OpenVINO installations stop with an error.
+- Keep the existing CUDA and Triton gateway images at 0.4.5. The standard CPU container uses PyTorch.
 
 ## [0.4.5] - 2026-12-14
 

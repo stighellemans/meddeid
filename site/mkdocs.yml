@@ -86,6 +86,7 @@ nav:
   - Workflows:
       - Choose a workflow: workflows/index.md
       - Local inference: workflows/inference.md
+      - Faster Dutch notes on a CPU: workflows/openvino.md
       - Render detected identifiers: workflows/rendering.md
       - Production deployment: workflows/production-deployment.md
       - Hospital integration cookbook:

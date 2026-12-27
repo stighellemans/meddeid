@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from .api import Deidentifier, DeidentificationResult
 
 __all__ = ["Deidentifier", "DeidentificationResult", "ModelBundle", "load_model_bundle"]
-__version__ = "0.5.0rc1"
+__version__ = "0.5.0"
 
 
 def __getattr__(name: str) -> Any:

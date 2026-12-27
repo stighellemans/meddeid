@@ -27,6 +27,16 @@ def test_cpu_workflow_passes_the_project_version_to_both_builds() -> None:
     assert "python deploy/read_project_version.py" in workflow
 
 
+# The CPU-only release reuses the previous validated GPU images.
+GPU_RELEASE = "0.4.5" if __version__ == "0.5.0" else __version__
+
+
+def test_cpu_only_release_does_not_publish_gpu_images() -> None:
+    for workflow in ("pytorch-cuda.yml", "triton-gateway.yml"):
+        text = (ROOT / ".github/workflows" / workflow).read_text()
+        assert 'tags: ["v*", "!v0.5.0"]' in text
+
+
 def test_pytorch_cuda_release_pins_stay_aligned() -> None:
     versions = (ROOT / "deploy/pytorch-cuda/versions.env").read_text()
     dockerfile = (ROOT / "Dockerfile").read_text()
@@ -50,7 +60,7 @@ def test_pytorch_cuda_release_pins_stay_aligned() -> None:
         compose.count("MEDDEID_TORCH_COMPILE_MODE: ${MEDDEID_TORCH_COMPILE_MODE:-off}")
         == 1
     )
-    assert f"ghcr.io/stighellemans/meddeid-api:{__version__}-cuda12.9" in compose
+    assert f"ghcr.io/stighellemans/meddeid-api:{GPU_RELEASE}-cuda12.9" in compose
     assert dockerfile.count("MEDDEID-PRIVATE-FINE-TUNING-EXCEPTION-1.0.txt") == 2
     assert "site-packages/triton" in dockerfile
     assert "site-packages/torch/include" in dockerfile
@@ -183,7 +193,7 @@ def test_triton_gateway_is_weight_free_and_does_not_install_torch() -> None:
     assert dockerfile.index("LABEL org.opencontainers.image.title") > dockerfile.index(
         "COPY --from=builder /opt/venv"
     )
-    assert f"meddeid-triton-gateway:{__version__}" in compose
+    assert f"meddeid-triton-gateway:{GPU_RELEASE}" in compose
     assert "MEDDEID_WORKERS=4" in dockerfile
     assert "MEDDEID_TRITON_TRANSPORT=binary" in dockerfile
     assert "MEDDEID_WINDOW_BATCH_SIZE=64" in dockerfile
