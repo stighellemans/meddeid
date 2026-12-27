@@ -28,13 +28,13 @@ def test_cpu_workflow_passes_the_project_version_to_both_builds() -> None:
 
 
 # The CPU-only release reuses the previous validated GPU images.
-GPU_RELEASE = "0.4.5" if __version__ == "0.5.0" else __version__
+GPU_RELEASE = "0.4.5" if __version__ in {"0.5.0", "0.5.1"} else __version__
 
 
 def test_cpu_only_release_does_not_publish_gpu_images() -> None:
     for workflow in ("pytorch-cuda.yml", "triton-gateway.yml"):
         text = (ROOT / ".github/workflows" / workflow).read_text()
-        assert 'tags: ["v*", "!v0.5.0"]' in text
+        assert 'tags: ["v*", "!v0.5.0", "!v0.5.1"]' in text
 
 
 def test_pytorch_cuda_release_pins_stay_aligned() -> None:

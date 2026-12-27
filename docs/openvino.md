@@ -8,7 +8,7 @@ wheel. The base package still depends on PyTorch.
 ## Install and verify the Dutch model
 
 ```bash
-python -m pip install "meddeid[server,openvino]==0.5.0"
+python -m pip install "meddeid[server,openvino]==0.5.1"
 meddeid model-info --model stighellemans/meddeid-dutch-synth --revision 4b32fe80929dd200a5a0d32e0b12857dd93a6db0 --backend openvino --verify-runtime
 ```
 

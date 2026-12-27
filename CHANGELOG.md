@@ -3,7 +3,7 @@
 All notable user-visible changes are recorded here. This project follows
 semantic versioning while pre-1.0 versions may still refine public contracts.
 
-## [Unreleased]
+## [0.5.1] - 2026-12-27
 
 - Use the patient's given and family names to correct partial or misclassified names, including initials and surname-first forms. Preserve distinct caregivers with shared names and warn when the same mention matches both roles. Rerun inference on the original notes to update previous detections.
 

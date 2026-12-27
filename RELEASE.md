@@ -1,13 +1,13 @@
 # Release runbook
 
-## MedDeID 0.5.0
+## MedDeID 0.5.1
 
 This release covers Python and the CPU container. Keep the CUDA and Triton
 gateway tags at 0.4.5 and reuse the published plans. The GPU workflows
 exclude this specific release tag. The CPU image still uses PyTorch.
 
-1. Check the Dutch model's INT8 manifest against its original weights and
-   tokenizer. Verify a fresh Hub download, then repeat offline on x86-64.
+1. Run the Windows OpenVINO acceptance workflow against 0.5.0. Require
+   passing patient and caregiver checks and review both batch sizes.
 2. Run the package tests, build the wheel and sdist and run `twine check`.
    Test the standard install and the server with the OpenVINO extra.
 3. After CI passes, push only the signed runtime tag. Verify the PyPI
