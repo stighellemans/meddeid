@@ -111,3 +111,28 @@ one stream. Its FP32 hint applies to operations outside the quantized subgraph.
 The runtime validates shapes and finite scores and checks the synthetic probe
 before serving. A missing graph, unsupported device, failed probe or missing
 OpenVINO installation fails startup. There is no automatic switch to PyTorch.
+
+## Repeat the synthetic acceptance check
+
+Use Python 3.12 on x86-64 with the server and OpenVINO extras installed.
+Run the first command online from a source checkout. It downloads the pinned
+Dutch INT8 model and two public synthetic datasets. The second runs offline
+with a temporary authenticated loopback service on a free port.
+
+```bash
+python -I scripts/openvino_fixtures.py fixtures
+python -I scripts/openvino_acceptance.py --model fixtures/model --synthetic fixtures/synthetic --report acceptance.json
+```
+
+The check tests access control, single and batch responses, ordering and
+ambiguous patient names. It scores exact offsets and labels on 300 notes
+and times one warm pass over 212 inputs from 178 synthetic documents at
+each batch size (1 and 16). Review the scores and timings in the report.
+Only these two known input files are accepted.
+
+For a paired comparison, run the second command first with version 0.5.0
+and `--write-baseline reference.json`. This skips the new name examples
+and stores offsets and labels locally. Install the candidate in the same
+environment and repeat with `--compare reference.json`. The comparison
+fails if F1 or recall drops, if an input loses non-whitespace masking or
+if the two batch sizes disagree. Only aggregate results go into the report.
