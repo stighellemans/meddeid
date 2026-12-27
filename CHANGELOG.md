@@ -7,6 +7,7 @@ semantic versioning while pre-1.0 versions may still refine public contracts.
 
 - Process Dutch notes faster on x86-64 CPUs with the optional OpenVINO INT8 backend. Install `meddeid[openvino]` and select `--backend openvino` with the Dutch model. PyTorch remains the default.
 - Verify model files and run a synthetic check at startup. Invalid OpenVINO installations stop with an error.
+- Require Transformers 5.25 or newer on Python 3.11+ and refresh the container dependencies. Python 3.10 retains its compatible dependency range.
 - Keep the existing CUDA and Triton gateway images at 0.4.5. The standard CPU container uses PyTorch.
 
 ## [0.4.5] - 2026-12-14
