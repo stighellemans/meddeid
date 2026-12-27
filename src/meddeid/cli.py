@@ -62,14 +62,16 @@ def _add_model_arguments(command: argparse.ArgumentParser) -> None:
         action="store_true",
         help="Use only an already downloaded local model or Hub cache snapshot",
     )
-    command.add_argument("--backend", choices=("torch", "triton"), default="torch")
+    command.add_argument("--backend", choices=("torch", "triton", "openvino"), default="torch")
+    command.add_argument("--cpu-threads", type=int, default=4, help="OpenVINO CPU threads")
+    command.add_argument("--openvino-precision", choices=("int8",), default="int8")
     command.add_argument("--device", choices=("cpu", "mps", "cuda"))
     command.add_argument("--triton-url", help="Triton V2 HTTP URL for --backend triton")
     command.add_argument("--triton-timeout", type=float, default=30.0)
     command.add_argument(
         "--window-batch-size",
         type=int,
-        help="Maximum model windows per inference call (default: 32 torch, 16 triton)",
+        help="Maximum model windows per inference call (default: 32 torch/openvino, 16 triton)",
     )
     command.add_argument("--quiet", action="store_true", help="Hide loading and progress status")
 
@@ -229,6 +231,12 @@ def _load_engine(args: argparse.Namespace) -> "Deidentifier":
     from .api import Deidentifier
 
     status = _model_status_reporter(args)
+    backend_options = {}
+    if args.backend == "openvino":
+        backend_options = {
+            "cpu_threads": args.cpu_threads,
+            "openvino_precision": args.openvino_precision,
+        }
     return Deidentifier.from_pretrained(
         args.model,
         revision=args.revision,
@@ -236,6 +244,7 @@ def _load_engine(args: argparse.Namespace) -> "Deidentifier":
         local_files_only=args.offline,
         device=args.device,
         backend=args.backend,
+        **backend_options,
         triton_url=args.triton_url,
         triton_timeout_seconds=args.triton_timeout,
         max_windows_per_batch=args.window_batch_size,
@@ -312,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             info = inspect_model(
                 args.model,
+                backend=args.backend,
                 revision=args.revision,
                 cache_dir=args.cache_dir,
                 local_files_only=args.offline,

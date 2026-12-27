@@ -76,11 +76,14 @@ Dr. Lisa Wong saw patient Alex Example at Riverside Clinic on 14 March 2026.
 
 </div>
 
-The **0.4.5 release** can reuse these detections to produce a
+MedDeID can reuse these detections to produce a
 second text, for example one with consistent patient aliases or shifted event
 dates. Once the spans are available, the second view runs entirely on CPU.
 [Try the rendering workflow](workflows/rendering.md) ·
 [Check release compatibility](reference/compatibility.md)
+
+**Working with Dutch notes on a computer without a GPU?**
+[Try OpenVINO for faster processing](workflows/openvino.md).
 
 ## One workflow, adaptable to more languages
 

@@ -108,6 +108,8 @@ ENV VIRTUAL_ENV=/opt/venv \
     MKL_NUM_THREADS=4 \
     PORT=8000
 
+# Refresh distribution security updates for each source revision.
+ARG VCS_REF=unknown
 RUN apt-get update \
     && apt-get upgrade --yes --no-install-recommends \
     && if [ "${MEDDEID_TORCH_COMPILE_MODE}" != off ]; then \
@@ -130,8 +132,7 @@ RUN groupadd --gid 10001 meddeid \
 
 # Keep release-only metadata after filesystem construction so changing a tag,
 # source revision, or build date does not invalidate multi-gigabyte layers.
-ARG MEDDEID_VERSION=0.4.5
-ARG VCS_REF=unknown
+ARG MEDDEID_VERSION=0.5.0
 ARG BUILD_DATE=unknown
 LABEL org.opencontainers.image.title="MedDeID API" \
       org.opencontainers.image.description="Model-independent local clinical-text de-identification API" \

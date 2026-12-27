@@ -29,6 +29,8 @@ SERVER_ENVIRONMENT_KEYS = frozenset(
         "MEDDEID_ALLOWED_MODELS",
         "MEDDEID_API_KEY",
         "MEDDEID_BACKEND",
+        "MEDDEID_CPU_THREADS",
+        "MEDDEID_OPENVINO_PRECISION",
         "MEDDEID_BIND_ADDRESS",
         "MEDDEID_DEVICE",
         "MEDDEID_DOCS_ENABLED",
@@ -311,6 +313,8 @@ def create_app(
     *,
     backend: str | None = None,
     device: str | None = None,
+    cpu_threads: int | None = None,
+    openvino_precision: str | None = None,
     triton_url: str | None = None,
     triton_transport: str | None = None,
     torch_precision: str | None = None,
@@ -366,8 +370,8 @@ def create_app(
     selected_backend = (
         (backend or os.environ.get("MEDDEID_BACKEND", "torch")).strip().lower()
     )
-    if selected_backend not in {"torch", "triton"}:
-        raise ValueError("MEDDEID_BACKEND must be 'torch' or 'triton'")
+    if selected_backend not in {"torch", "triton", "openvino"}:
+        raise ValueError("MEDDEID_BACKEND must be 'torch', 'triton' or 'openvino'")
     raw_microbatching = os.environ.get("MEDDEID_MICROBATCH_ENABLED", "auto")
     normalized_microbatching = raw_microbatching.strip().lower()
     if normalized_microbatching == "auto":
@@ -790,12 +794,21 @@ def create_app(
             .strip()
             .lower()
         )
+        backend_options = {}
+        if selected_backend == "openvino":
+            backend_options = {
+                "openvino_precision": openvino_precision if openvino_precision is not None
+                else os.environ.get("MEDDEID_OPENVINO_PRECISION", "int8"),
+                "cpu_threads": cpu_threads if cpu_threads is not None
+                else int(os.environ.get("MEDDEID_CPU_THREADS", "4")),
+            }
         engine = Deidentifier.from_pretrained(
             configured_model,
             revision=os.environ.get("MEDDEID_REVISION") or None,
             local_files_only=os.environ.get("MEDDEID_OFFLINE", "").lower()
             in {"1", "true", "yes"},
             backend=selected_backend,
+            **backend_options,
             device=configured_device,
             triton_url=triton_url or os.environ.get("MEDDEID_TRITON_URL"),
             triton_timeout_seconds=float(

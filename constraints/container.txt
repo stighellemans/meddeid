@@ -21,7 +21,7 @@ h11==0.16.0
 hf-xet==1.6.0
 httpcore==1.0.9
 httpx==0.28.1
-huggingface-hub==1.27.0
+huggingface-hub==2.4.0
 idna==3.18
 Jinja2==3.1.6
 markdown-it-py==4.2.0
@@ -45,10 +45,10 @@ safetensors==0.8.0
 shellingham==1.5.4
 starlette==1.6.0
 sympy==1.14.0
-tokenizers==0.22.2
+tokenizers==0.23.3
 torch==2.13.0
 tqdm==4.70.0
-transformers==5.15.0
+transformers==5.25.0
 tritonclient==2.71.0
 typer==0.27.1
 typing-inspection==0.4.4
@@ -59,3 +59,8 @@ yarl==1.25.1
 zope.event==6.2
 zope.interface==8.6
 rfc8785==0.1.4
+httpcore2==2.18.2
+httpx2==2.18.2
+kernels==0.19.3
+tomlkit==0.15.3
+truststore==0.10.5

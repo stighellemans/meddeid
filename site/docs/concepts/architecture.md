@@ -62,7 +62,7 @@ annotation, evaluation, and training are separate tools and are needed only for
 those workflows. Add the optional server dependencies on the host that serves
 the model. A Python job calling the 0.4.5 gateway needs only the core client.
 Add the matching language package for locale-specific rendering on the job.
-[Release package versions](../reference/compatibility.md#meddeid-044)
+[Release package versions](../reference/compatibility.md#meddeid-050)
 
 This keeps a basic inference environment smaller and gives production and
 research workflows independent dependency and release boundaries.

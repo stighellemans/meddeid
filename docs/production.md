@@ -265,7 +265,7 @@ its current multi-platform digest, record that digest in the deployment
 manifest, and pin the immutable digest in production:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/stighellemans/meddeid-api:0.4.5
+docker buildx imagetools inspect ghcr.io/stighellemans/meddeid-api:0.5.0
 ```
 
 ## Environment variable reference
@@ -317,7 +317,9 @@ configuration on the target hardware.
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `MEDDEID_BACKEND` | `torch` | Inference backend: `torch` or `triton`. |
+| `MEDDEID_BACKEND` | `torch` | Choose `torch`, `triton` or [`openvino`](openvino.md). |
+| `MEDDEID_OPENVINO_PRECISION` | `int8` | OpenVINO supports the pre-quantized INT8 bundle on x86-64 CPU. |
+| `MEDDEID_CPU_THREADS` | `4` | Positive thread count for a single OpenVINO CPU stream. |
 | `MEDDEID_DEVICE` | `cpu` in Compose | Torch device. Direct Python startup selects an available local device automatically; the CUDA overlay uses `cuda`. |
 | `MEDDEID_TORCH_PRECISION` | `fp32` | Torch precision. The CUDA release target defaults to `fp16`; `fp32` is available for diagnosis. |
 | `MEDDEID_TORCH_COMPILE_MODE` | `off` | Optional `torch.compile` mode. The published configuration remains eager. |
